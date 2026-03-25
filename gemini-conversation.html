@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <div id="response"></div>
+        <form id="form" onsubmit="event.preventDefault(); intercept();">
+            <input type="text" id="input" />
+            <button type="submit">Send</button>
+        </form>
+    </body>
+    <script type="text/javascript">
+        function intercept() {
+            var text = document.getElementById('input').value;
+            var body = JSON.stringify({
+                message: text,
+            });
+            fetch('https://gemini-conversation-1078540012231.asia-east1.run.app/conversation', {
+                method: 'POST',
+                body: body,
+                headers: new Headers({
+                    'Content-Type': 'application/json',
+                    'Accept': 'text/html',
+                }),
+            })
+            .then(response=>response.json())
+            .then(data=>{
+                var element = document.createElement("div");
+                element.appendChild(document.createTextNode(data.reply));
+                document.getElementById('response').appendChild(element);
+            });
+
+        };
+    </script>
+</head>
