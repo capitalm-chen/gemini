@@ -10,3 +10,9 @@
 8. `export GOOGLE_CLOUD_PROJECT={project ID}`
 9. `export GOOGLE_GENAI_USE_VERTEXAI=True`
 10. `export GOOGLE_CLOUD_LOCATION=global`
+
+# Example
+
+https://storage.googleapis.com/demo-data-for-capitalm/gemini-conversation.html
+
+- Please be patient while waiting for the response.
